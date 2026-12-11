@@ -1,3 +1,10 @@
+## [1.0.12](https://github.com/vitarx-lib/plugin-vite/compare/v1.0.11...v1.0.12) (2026-12-11)
+
+
+### Bug Fixes
+
+* **compiler:** 按词法作用域识别响应式引用 ([c8fc9e4](https://github.com/vitarx-lib/plugin-vite/commit/c8fc9e4655cc142ee19f9d19d9ca315cc52eeeaf))
+
 ## [1.0.11](https://github.com/vitarx-lib/plugin-vite/compare/v1.0.10...v1.0.11) (2026-11-24)
 
 ## [1.0.10](https://github.com/vitarx-lib/plugin-vite/compare/v1.0.9...v1.0.10) (2026-11-07)
