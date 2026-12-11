@@ -26,8 +26,5 @@ export function isWhitespaceJSXText(node: Node): boolean {
  * @returns 是否为 JSX 注释
  */
 export function isJSXComment(node: Node): boolean {
-  return (
-    node.type === 'JSXExpressionContainer' &&
-    node.expression.type === 'JSXEmptyExpression'
-  )
+  return node.type === 'JSXExpressionContainer' && node.expression.type === 'JSXEmptyExpression'
 }

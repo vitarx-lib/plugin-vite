@@ -42,7 +42,10 @@ export function createBranch(config: BranchConfig, ctx: TransformContext): t.Cal
   const conditionExpr = buildNestedCondition(conditions, ctx, useRef)
   const branchAlias = getAlias(ctx.vitarxAliases, 'branch')
 
-  return addPureComment(createBranchCall(createArrowFunction(conditionExpr), branches, branchAlias), ctx)
+  return addPureComment(
+    createBranchCall(createArrowFunction(conditionExpr), branches, branchAlias),
+    ctx
+  )
 }
 
 /**
@@ -101,10 +104,10 @@ export function buildNestedCondition(
     // 已知 ref → .value（高效），已知非 ref → 原样（静态分析确定），未知 → unref()（安全）
     let conditionExpr: t.Expression
     if (useRef && isIdentifier(condition)) {
-      if (ctx.refVariables.has(condition.name)) {
+      if (ctx.refReferences.has(condition)) {
         // 已知 ref：直接使用 .value
         conditionExpr = t.memberExpression(condition, t.identifier('value'))
-      } else if (ctx.nonRefVariables.has(condition.name)) {
+      } else if (ctx.nonRefReferences.has(condition)) {
         // 已知非 ref（函数等）：原样使用，无需解包
         conditionExpr = condition
       } else {

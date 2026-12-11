@@ -11,10 +11,7 @@ import {
   collectExportedNames
 } from './collect-names.js'
 import { extractFunctionFromVariableInit } from './function-extract.js'
-import {
-  processAnonymousDefaultExport,
-  processIdentifierDefaultExport
-} from './default-export.js'
+import { processAnonymousDefaultExport, processIdentifierDefaultExport } from './default-export.js'
 
 /**
  * 组件信息接口
@@ -143,19 +140,32 @@ export function collectComponentFunctions(
       tryAddComponent(node.id.name, node, exportedNames, components, builderWrappedNames)
     } else if (node.type === 'VariableDeclaration') {
       processVariableDeclaration(
-        node, exportedNames, components, builderWrappedNames,
-        program, builderAlias, allBindingNames
+        node,
+        exportedNames,
+        components,
+        builderWrappedNames,
+        program,
+        builderAlias,
+        allBindingNames
       )
     } else if (node.type === 'ExportNamedDeclaration' && node.declaration) {
       if (node.declaration.type === 'FunctionDeclaration' && node.declaration.id) {
         tryAddComponent(
-          node.declaration.id.name, node.declaration,
-          exportedNames, components, builderWrappedNames
+          node.declaration.id.name,
+          node.declaration,
+          exportedNames,
+          components,
+          builderWrappedNames
         )
       } else if (node.declaration.type === 'VariableDeclaration') {
         processVariableDeclaration(
-          node.declaration, exportedNames, components, builderWrappedNames,
-          program, builderAlias, allBindingNames
+          node.declaration,
+          exportedNames,
+          components,
+          builderWrappedNames,
+          program,
+          builderAlias,
+          allBindingNames
         )
       }
     } else if (node.type === 'ExportDefaultDeclaration') {

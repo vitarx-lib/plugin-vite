@@ -83,7 +83,7 @@ function createIdentifierVModelProps(
   node: t.Node,
   ctx: TransformContext
 ): (t.ObjectMethod | t.ObjectProperty)[] {
-  const isKnownRef = ctx.refVariables.has(value.name)
+  const isKnownRef = ctx.refReferences.has(value)
 
   // 已知 ref 变量：直接访问 .value
   if (isKnownRef) {

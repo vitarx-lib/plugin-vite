@@ -123,9 +123,9 @@ export function createWrappedComponentHMRStatements(componentName: string): t.St
 function isFunctionExpression(expr: t.Expression | null): boolean {
   if (!expr) return false
   return (
-    expr.type === 'ArrowFunctionExpression' ||  // 箭头函数
-    expr.type === 'FunctionExpression' ||       // 函数表达式
-    expr.type === 'ClassExpression'             // 类表达式
+    expr.type === 'ArrowFunctionExpression' || // 箭头函数
+    expr.type === 'FunctionExpression' || // 函数表达式
+    expr.type === 'ClassExpression' // 类表达式
   )
 }
 
@@ -165,7 +165,7 @@ function createMemoExpression(
   raw: boolean = false
 ): t.Expression {
   return t.logicalExpression(
-    '??',  // 使用空值合并运算符
+    '??', // 使用空值合并运算符
     t.callExpression(
       t.memberExpression(
         t.memberExpression(t.identifier(HMR.manager), t.identifier('instance')),
@@ -173,7 +173,7 @@ function createMemoExpression(
       ),
       [t.identifier(HMR.view), t.stringLiteral(variableName)]
     ),
-    originalInit  // 原始初始值作为 fallback
+    originalInit // 原始初始值作为 fallback
   )
 }
 
@@ -291,9 +291,7 @@ export function injectStatePreservation(functionBody: t.BlockStatement): string[
             createMemoExpression(hiddenName, init, true)
           )
         ]),
-        t.variableDeclaration(stmt.kind, [
-          t.variableDeclarator(decl.id, t.identifier(hiddenName))
-        ])
+        t.variableDeclaration(stmt.kind, [t.variableDeclarator(decl.id, t.identifier(hiddenName))])
       )
     }
     return results

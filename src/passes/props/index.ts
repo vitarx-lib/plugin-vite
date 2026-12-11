@@ -7,7 +7,12 @@ import * as t from '@babel/types'
 import { TransformContext } from '../../context.js'
 import { createError } from '../../error.js'
 import { getJSXElementName, isNativeElement } from '../../utils/index.js'
-import { createProperty, getAttributeValue, processAttribute, processSpreadAttribute } from './attribute.js'
+import {
+  createProperty,
+  getAttributeValue,
+  processAttribute,
+  processSpreadAttribute
+} from './attribute.js'
 import type { DirectiveInfo, PropsResult, VModelState } from './types.js'
 import { createVModelProps, extractVModelState } from './vmodel.js'
 

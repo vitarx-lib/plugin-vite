@@ -4,12 +4,7 @@
  * @module utils/jsx-helpers
  */
 import * as t from '@babel/types'
-import {
-  type Expression,
-  isJSXText,
-  type JSXAttribute,
-  type JSXElement
-} from '@babel/types'
+import { type Expression, isJSXText, type JSXAttribute, type JSXElement } from '@babel/types'
 import {
   DIRECTIVE_PREFIX,
   PURE_COMPILE_COMPONENTS,

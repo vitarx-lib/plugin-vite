@@ -6,7 +6,7 @@
 import * as t from '@babel/types'
 import { HMR } from '../../constants/index.js'
 
-/** 
+/**
  * getComponentView 的内部别名，使用特殊命名避免与用户代码冲突
  * 格式：__$VITARX_XXX$__
  */

@@ -143,11 +143,11 @@ export function createProperty(
       return t.objectProperty(keyNode, value)
     }
     // 已知非 ref 变量（函数声明、箭头函数等）：静态分析确定非 ref，直接赋值无需 unref
-    if (ctx.nonRefVariables.has(value.name)) {
+    if (ctx.nonRefReferences.has(value)) {
       return t.objectProperty(keyNode, value)
     }
     // 如果是 ref 变量，创建 getter 方法返回 ref 的 value
-    if (ctx.refVariables.has(value.name)) {
+    if (ctx.refReferences.has(value)) {
       return createGetter(
         keyNode,
         t.returnStatement(t.memberExpression(value, t.identifier('value')))

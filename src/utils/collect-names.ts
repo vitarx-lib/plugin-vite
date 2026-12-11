@@ -38,7 +38,10 @@ export function collectFromNamedExport(node: t.ExportNamedDeclaration, names: Se
  * @param node - 默认导出声明节点
  * @param names - 存储名称的集合
  */
-export function collectFromDefaultExport(node: t.ExportDefaultDeclaration, names: Set<string>): void {
+export function collectFromDefaultExport(
+  node: t.ExportDefaultDeclaration,
+  names: Set<string>
+): void {
   const decl = node.declaration
   // 处理命名函数声明
   if (decl.type === 'FunctionDeclaration' && decl.id) {
@@ -167,7 +170,10 @@ export function collectBuilderWrappedNames(
           wrappedNames.add(arg.name)
         }
       }
-    } else if (node.type === 'ExportDefaultDeclaration' && node.declaration.type === 'CallExpression') {
+    } else if (
+      node.type === 'ExportDefaultDeclaration' &&
+      node.declaration.type === 'CallExpression'
+    ) {
       // 处理默认导出：export default builder(Comp)
       const callExpr = node.declaration
       if (isBuilderCall(callExpr, builderAlias)) {
@@ -186,7 +192,10 @@ export function collectBuilderWrappedNames(
           }
         }
       }
-    } else if (node.type === 'ExportNamedDeclaration' && node.declaration?.type === 'VariableDeclaration') {
+    } else if (
+      node.type === 'ExportNamedDeclaration' &&
+      node.declaration?.type === 'VariableDeclaration'
+    ) {
       // 处理命名导出：export const Comp = builder(CompImpl)
       for (const decl of node.declaration.declarations) {
         if (decl.init?.type === 'CallExpression' && isBuilderCall(decl.init, builderAlias)) {

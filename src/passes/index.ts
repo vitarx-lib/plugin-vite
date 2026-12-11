@@ -7,9 +7,7 @@
 export {
   collectExistingImports,
   collectLocalBindings,
-  collectNonRefVariables,
-  collectRefApiAliases,
-  collectRefVariables,
+  collectVariableReferences,
   injectImports
 } from './imports/index.js'
 

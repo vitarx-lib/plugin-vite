@@ -50,15 +50,8 @@ function createMockContext(): TransformContext {
       unref: null,
       isRef: null
     },
-    refApiAliases: {
-      ref: null,
-      toRef: null,
-      toRefs: null,
-      shallowRef: null,
-      computed: null
-    },
-    refVariables: new Set(),
-    nonRefVariables: new Set(),
+    refReferences: new WeakSet(),
+    nonRefReferences: new WeakSet(),
     builderAlias: null,
     processedNodes: new WeakSet(),
     pureCommentedNodes: new WeakSet(),
@@ -148,9 +141,10 @@ describe('branch-factory', () => {
 
     it('已知 ref 标识符条件使用 .value 不标记 unref 导入', () => {
       const ctx = createMockContext()
-      ctx.refVariables.add('show')
+      const condition = identifier('show')
+      ctx.refReferences.add(condition)
       const config = {
-        conditions: [identifier('show')],
+        conditions: [condition],
         branches: [arrowFunctionExpression([], identifier('a'))]
       }
       createBranch(config, ctx)
@@ -171,9 +165,10 @@ describe('branch-factory', () => {
 
     it('已知非 ref 标识符条件原样使用不标记 unref 导入', () => {
       const ctx = createMockContext()
-      ctx.nonRefVariables.add('handleClick')
+      const condition = identifier('handleClick')
+      ctx.nonRefReferences.add(condition)
       const config = {
-        conditions: [identifier('handleClick')],
+        conditions: [condition],
         branches: [arrowFunctionExpression([], identifier('a'))]
       }
       createBranch(config, ctx)
@@ -217,8 +212,9 @@ describe('branch-factory', () => {
   describe('createBinaryBranch', () => {
     it('创建二元条件 branch', () => {
       const ctx = createMockContext()
-      ctx.refVariables.add('show')
-      const call = createBinaryBranch(identifier('show'), identifier('a'), identifier('b'), ctx)
+      const condition = identifier('show')
+      ctx.refReferences.add(condition)
+      const call = createBinaryBranch(condition, identifier('a'), identifier('b'), ctx)
       expect(call.type).toBe('CallExpression')
       expect(ctx.imports.branch).toBe(true)
       // 三元表达式 useRef=false，不使用 unref

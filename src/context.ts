@@ -3,7 +3,7 @@
  * 定义编译转换过程中的上下文数据结构
  * @module context
  */
-import type { CallExpression, File, Node } from '@babel/types'
+import type { CallExpression, File, Identifier, Node } from '@babel/types'
 import type { CompilerWarning } from './error.js'
 import type { CompileOptions } from './types.js'
 
@@ -46,18 +46,6 @@ export interface VitarxImportAliases {
 }
 
 /**
- * Ref API 别名映射
- * 记录响应式 API 的本地别名
- */
-export interface RefApiAliases {
-  ref: string | null
-  toRef: string | null
-  toRefs: string | null
-  shallowRef: string | null
-  computed: string | null
-}
-
-/**
  * 转换上下文
  * 包含编译过程中需要的所有状态信息
  */
@@ -78,12 +66,10 @@ export interface TransformContext {
   existingImports: Set<string>
   /** Vitarx API 别名映射 */
   vitarxAliases: VitarxImportAliases
-  /** Ref API 别名映射 */
-  refApiAliases: RefApiAliases
-  /** ref 变量名集合 */
-  refVariables: Set<string>
-  /** 确定非 ref 的变量名集合（函数声明、箭头函数/函数表达式变量） */
-  nonRefVariables: Set<string>
+  /** 静态确认是 Ref 的原始引用节点 */
+  refReferences: WeakSet<Identifier>
+  /** 静态确认是普通函数的原始引用节点 */
+  nonRefReferences: WeakSet<Identifier>
   /** builder 函数的本地别名（用于识别纯构建组件） */
   builderAlias: string | null
   /** 已处理的 AST 节点追踪集合 */
@@ -136,15 +122,8 @@ export function createContext(
       unref: null,
       isRef: null
     },
-    refApiAliases: {
-      ref: null,
-      toRef: null,
-      toRefs: null,
-      shallowRef: null,
-      computed: null
-    },
-    refVariables: new Set(),
-    nonRefVariables: new Set(),
+    refReferences: new WeakSet(),
+    nonRefReferences: new WeakSet(),
     builderAlias: null,
     processedNodes: new WeakSet<Node>(),
     pureCommentedNodes: new WeakSet(),

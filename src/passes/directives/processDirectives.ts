@@ -65,7 +65,7 @@ function buildDirectiveValue(
   // 添加 value 属性
   if (isIdentifier(value)) {
     // 三态决策：已知 ref → .value，已知非 ref → 原样，未知 → unref()
-    if (ctx.refVariables.has(value.name)) {
+    if (ctx.refReferences.has(value)) {
       // 已知 ref：直接使用 .value
       properties.push(
         t.objectMethod(
@@ -75,7 +75,7 @@ function buildDirectiveValue(
           t.blockStatement([t.returnStatement(t.memberExpression(value, t.identifier('value')))])
         )
       )
-    } else if (ctx.nonRefVariables.has(value.name)) {
+    } else if (ctx.nonRefReferences.has(value)) {
       // 已知非 ref（函数等）：原样返回，无需 unref
       properties.push(
         t.objectMethod(

@@ -40,13 +40,19 @@ export class CompilerError extends Error {
   loc?: ErrorLocation
 
   constructor(options: CompilerErrorOptions) {
-    super(`[${options.code}] ${options.message}${options.loc ? ` at line ${options.loc.line}:${options.loc.column}` : ''}`)
+    super(
+      `[${options.code}] ${options.message}${options.loc ? ` at line ${options.loc.line}:${options.loc.column}` : ''}`
+    )
     this.name = 'CompilerError'
     this.code = options.code
-    this.loc = options.loc ?? (options.node?.loc ? {
-      line: options.node.loc.start.line,
-      column: options.node.loc.start.column
-    } : undefined)
+    this.loc =
+      options.loc ??
+      (options.node?.loc
+        ? {
+            line: options.node.loc.start.line,
+            column: options.node.loc.start.column
+          }
+        : undefined)
   }
 }
 
@@ -85,7 +91,7 @@ export const ErrorCodes = {
   /** Switch 组件必须有 Match 子元素 */
   E015: 'E015',
   /** class 和 className 不能同时存在 */
-  E016: 'E016',
+  E016: 'E016'
 } as const
 
 /**
@@ -93,7 +99,7 @@ export const ErrorCodes = {
  */
 export const WarningCodes = {
   /** children 属性和子元素同时存在 */
-  W001: 'W001',
+  W001: 'W001'
 } as const
 
 /**
@@ -115,14 +121,14 @@ export const ErrorMessages: Record<string, string> = {
   E013: 'Match component must have children',
   E014: 'IfBlock component must have children',
   E015: 'Switch component must have at least one Match child',
-  E016: 'Cannot use both "class" and "className" attributes on the same element. When transformClassNameToClass is enabled, "class" takes priority',
+  E016: 'Cannot use both "class" and "className" attributes on the same element. When transformClassNameToClass is enabled, "class" takes priority'
 }
 
 /**
  * 警告消息映射
  */
 export const WarningMessages: Record<string, string> = {
-  W001: 'Both "children" attribute and child elements are present. Child elements will take precedence.',
+  W001: 'Both "children" attribute and child elements are present. Child elements will take precedence.'
 }
 
 /**
@@ -132,7 +138,11 @@ export const WarningMessages: Record<string, string> = {
  * @param additionalMessage - 附加消息
  * @returns 编译错误实例
  */
-export function createError(code: keyof typeof ErrorCodes, node?: Node, additionalMessage?: string): CompilerError {
+export function createError(
+  code: keyof typeof ErrorCodes,
+  node?: Node,
+  additionalMessage?: string
+): CompilerError {
   const message = ErrorMessages[code] + (additionalMessage ? `: ${additionalMessage}` : '')
   return new CompilerError({ code, message, node })
 }
@@ -167,9 +177,11 @@ export class CompilerWarning {
  */
 export function createWarning(code: keyof typeof WarningCodes, node?: Node): CompilerWarning {
   const message = WarningMessages[code]
-  const loc = node?.loc ? {
-    line: node.loc.start.line,
-    column: node.loc.start.column
-  } : undefined
+  const loc = node?.loc
+    ? {
+        line: node.loc.start.line,
+        column: node.loc.start.column
+      }
+    : undefined
   return new CompilerWarning(code, message, loc)
 }
