@@ -19,7 +19,8 @@
     "build": "vitest run && rimraf dist && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "release": "npx change-push"
+    "release": "npx change-push",
+    "format": "prettier --write src"
   },
   "files": [
     "dist",
